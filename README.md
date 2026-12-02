@@ -4,133 +4,107 @@ Sitio de un solo dominio: **isamingadigital.cl**, servido desde este repo vía G
 Es la variante de un solo dominio del flujo documentado en
 `C:\Proyectos\INCBA\docs\Flujo-Sitios-Web-GitHub-Pages.md` (basado en `INCBA/incba-web`).
 
-**Estado (09-09-2026): la estructura y la presentación reproducen el diseño de referencia
-elegido por Camilo (saas-kit-demo.vercel.app), reconstruido en HTML estático con Tailwind CSS
-compilado localmente y JavaScript propio, sin dependencias en el navegador.** Landing con
-hero centrado y sectores, servicios en pestañas sobre fondo azul, "Cómo trabajamos" en
-pestañas, bloque de cierre, testimonios en tres columnas, fases en tarjetas sobre fondo
-oscuro, preguntas frecuentes y pie centrado. Contacto usa el panel angosto con imagen de
-fondo (como la página de acceso del diseño de referencia). El texto de prosa es placeholder
-(Lorem Ipsum) donde falta el contenido real; los datos verificados (servicios, oficina,
-contacto, sectores) son los del Diagnóstico.
+**Estado (2026-12-02):** versión final, elegida entre tres propuestas de diseño. Cinco páginas
+separadas, cada una con su URL, título, descripción y h1:
 
-**Preview público mientras no hay DNS:** https://isaminga-digital.github.io/ (repo espejo
-`isaminga-digital.github.io`, sin CNAME; ver "Actualizar el preview" abajo).
+| Página | URL | Contenido |
+|---|---|---|
+| Inicio | `/` | Hero con el panal de hexágonos (las chips llevan a cada servicio), sectores, primera reunión, preguntas frecuentes, cierre |
+| Servicios | `/servicios` | Los cinco servicios, cada uno con su ancla (`#transformacion`, `#procesos`, `#presupuesto`, `#sistemas`, `#automatizacion`) |
+| Cómo trabajamos | `/como-trabajamos` | El método en cuatro etapas, con lo que recibe la empresa en cada una |
+| Quiénes somos | `/quienes-somos` | Presentación, ficha del director, cinta de servicios y la minga digital |
+| Contacto | `/contacto` | Formulario (arma un correo) y canales |
+
+Las tres propuestas de diseño (con su visor) quedan en el tag local `propuestas-2026-09`.
+
+HTML generado, CSS y JavaScript propios, sin dependencias ni compilación: alcanza con Node 20.
 
 ## Cómo se edita
 
-**Los `.html` de la raíz y `css/styles.css` son generados. No los edites.** Se editan las
-fuentes de `src/` y se regenera todo:
+**Los `.html` de la raíz, `sitemap.xml` y `robots.txt` son generados. No los edites.** Se
+editan las fuentes y se regenera:
 
 ```bash
-npm install          # una vez: instala Tailwind
-npm run build        # -> css/styles.css + los .html de la raíz + sitemap + robots
+npm run build        # -> los .html de la raíz + sitemap + robots
 ```
 
 | Qué querés cambiar | Dónde |
 |---|---|
-| Texto de una sección | `src/sections/<nombre>.html` |
-| Qué secciones componen cada página, título, descripción y layout | `PAGES` en `src/site.config.mjs` |
-| Header, pie, `<head>` o el layout angosto de Contacto | `src/partials/` (`{{navLinks}}` y `{{mobileLinks}}` se resuelven solos) |
-| Colores, tipografía y escala | `tailwind.config.cjs` (tema) y `src/css/tailwind.css` (reglas propias) |
+| Texto de una página | `src/sections/<página>.html` (inicio, servicios, como-trabajamos, quienes-somos, contacto) |
+| Páginas, títulos, descripciones y orden del menú | `PAGES` en `src/site.config.mjs` |
+| Datos del negocio para los datos estructurados | `NEGOCIO` en `src/site.config.mjs` |
+| Encabezado, pie o `<head>` | `src/partials/` (los enlaces del menú y del pie los arma el generador desde `PAGES`) |
+| Colores, tipografía y estilos | `css/estilos.css` (paleta en las variables de `:root`) |
+| Menú móvil, apariciones y formulario | `js/main.js` |
 | Íconos | SVG inline (Lucide, licencia ISC) pegados en cada sección |
-| Pestañas, menú móvil y formulario de contacto | `js/main.js` |
-| Capturas y fondos decorativos | `img/captura-*.png`, `img/fondo-*.jpg` (placeholders propios, reemplazables) |
 
-Secciones del inicio, en orden: `hero`, `servicios-principales`, `metodo-pasos`, `cta`,
-`testimonios`, `metodo-fases-resumen`, `faq`. Las páginas internas usan su propia sección más
-`cta`. Cada página lleva exactamente un `<h1>`; el resto usa `<h2>`.
+Los enlaces entre páginas van con URLs limpias (`/servicios`, nunca `servicios.html`) y las
+imágenes con rutas absolutas (`/img/...`). Cada página lleva exactamente un `<h1>`.
 
-Para trabajar en local, con las URLs resueltas como las resuelve GitHub Pages:
+### Trabajar en local
 
 ```bash
-npm run dev                    # sirve la raíz (propuestas incluidas) en http://localhost:8080 y regenera al guardar en src/, js/ o tailwind.config.cjs
+npm run dev          # sirve la raíz en http://localhost:8080 y regenera al guardar en src/, css/ o js/
+npm run test:ui      # con npm run dev corriendo: cinco páginas en 1440 y 390 px, SEO básico, enlaces, menú móvil
 ```
 
-Sin vigilante:
+Para verificar como la CI:
 
 ```bash
 node tools/build.mjs           # -> dist/
-node tools/serve.mjs dist      # -> http://localhost:8080
-node tools/verify.mjs --port=8099   # con serve.mjs corriendo en ese puerto
-npm run test:ui                     # pestañas, menú móvil y capturas con Chrome headless (serve.mjs en 8100)
+node tools/serve.mjs dist --port=8099
+node tools/verify.mjs --port=8099
 ```
-
-### Agregar una página
-
-1. Creá `src/sections/mi-pagina.html` con el contenido, reutilizando las clases de las
-   secciones existentes (contenedor `mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`, títulos
-   `font-display`, botones `rounded-full`).
-2. Agregá la entrada en `PAGES` de `src/site.config.mjs` (`layout: 'slim'` si va sin header
-   ni pie, como Contacto).
-3. `npm run build`. El menú, el pie, el CSS y el sitemap salen solos.
 
 ### Si el build falla
 
-El generador valida antes de escribir y no deja nada a medias: título/descripción demasiado
-largos, metadatos repetidos entre páginas, más o menos de un `<h1>` por página (cuenta el
-texto literal, también dentro de comentarios), tokens sin resolver, rutas de asset relativas,
-o contenido por debajo del piso de palabras (bajo mientras el contenido es borrador, ver
-`MINIMO_PALABRAS_DEFAULT` en `site.config.mjs`).
+El generador valida antes de escribir y no deja nada a medias: título de más de 60 caracteres o
+descripción de más de 158, metadatos repetidos entre páginas, más o menos de un `<h1>` por
+página (cuenta el texto literal, también dentro de comentarios), tokens sin resolver, rutas de
+asset relativas, enlaces internos con `.html` o a páginas que no existen, o contenido por debajo
+del piso de palabras (`MINIMO_PALABRAS_DEFAULT` en `site.config.mjs`).
+
+## SEO
+
+- Por página: título, descripción, canonical, Open Graph y Twitter Card desde `PAGES`.
+- Datos estructurados: `ProfessionalService` en el inicio (dirección, teléfono, correo y zona,
+  desde `NEGOCIO`) y `BreadcrumbList` en las páginas internas.
+- `sitemap.xml` y `robots.txt` generados; idioma `es-CL`.
+- Fuentes autoalojadas (Inter 3.19 y Lexend 1.007) con precarga; isotipo y logo en WebP.
+- Las URLs de `css/estilos.css` y `js/main.js` llevan `?v=<hash del contenido>`, así una
+  publicación nueva nunca se muestra con el CSS viejo que GitHub Pages deja cacheado 10 minutos.
 
 ## Publicación
 
-Push a `main` publica directo en isamingadigital.cl (GitHub Pages sirve la raíz de esta
-rama). El workflow `verificar.yml` corre en cada push y en cada PR: instala Tailwind, regenera
-CSS y HTML y compara contra lo comiteado, para atrapar ediciones manuales de los archivos
-generados o un CSS desactualizado.
+Push a `main` publica directo en isamingadigital.cl (GitHub Pages sirve la raíz de esta rama).
+El workflow `verificar.yml` corre en cada push y en cada PR: regenera las páginas y compara
+contra lo comiteado, y después verifica rutas, h1, idioma y datos estructurados.
 
 ### Actualizar el preview
 
-La URL genérica de este repo no sirve para previsualizar (con `CNAME` redirige al dominio, y
-sin él las rutas absolutas se rompen bajo el subpath). El preview vive en el repo espejo
+La URL genérica de este repo no sirve para previsualizar (con `CNAME` redirige al dominio, y sin
+él las rutas absolutas se rompen bajo el subpath). El preview vive en el repo espejo
 `isaminga-digital.github.io`, que se sirve en la raíz:
 
 ```bash
-npm run preview   # -> dist-preview/: sin CNAME, sin sitemap, robots en Disallow, propuestas/ incluidas
+npm run preview   # -> dist-preview/: el mismo sitio sin CNAME ni sitemap, con noindex y robots en Disallow
 # copiar el contenido a un checkout de isaminga-digital/isaminga-digital.github.io, commit y push
 ```
 
-**Mientras no se elija una propuesta (decisión de Camilo, 24-09-2026), en el preview las cinco
-páginas del sitio redirigen al visor `/propuestas/`**, así quien abra el preview no ve el diseño
-anterior. Producción (la raíz de este repo) sigue con el sitio generado; para volver a mostrarlo
-en el preview, quitar la redirección en `paginaRedireccion` de `tools/build.mjs` o generar con
-`node tools/build.mjs --out=dist-preview` sin `--preview` y borrar `CNAME` a mano.
+El repo espejo nunca lleva `CNAME`: con dominio propio, las otras páginas publicadas en
+`isaminga-digital.github.io` pasarían a redirigir a ese dominio.
 
 ## Pendientes conocidos
 
 - **DNS**: falta apuntar isamingadigital.cl a GitHub Pages (registros A a
-  185.199.108/109/110/111.153). Depende del acceso a la cuenta de Cloudflare de Marcelo.
-  **El DNS tiene que quedar "DNS only" (nube gris), nunca proxiado**, o GitHub deja de
-  renovar el certificado HTTPS.
-- **Contenido real**: todo lo marcado `LOREM IPSUM` en `src/sections/` espera el texto de
-  Marcelo (mensaje del hero, descripciones de los servicios, la cuarta pestaña de servicios,
-  las etapas de "Cómo trabajamos", nombres y viñetas de las seis fases, preguntas frecuentes,
-  trayectoria en "Quiénes somos").
-- **Servicios**: los cinco definidos por Camilo (09-09-2026): Transformación digital, Análisis de
-  procesos, Análisis presupuestario en TI, Desarrollo de sistemas a medida y Automatización.
-  Descripciones en Lorem Ipsum. "Desarrollo de sistemas a medida" llevará una imagen de un
-  software real (pendiente de Camilo); hoy muestra la maqueta `img/captura-sistemas.png`.
-  Los dos últimos corresponden al portafolio de soluciones (ver documento base); el pie y las
-  meta descripciones del inicio siguen con la bajada de consultoría hasta que se decida ampliarla.
-- **Testimonios y sectores**: placeholders. Los nombres son genéricos a propósito; los
-  "logos" de sectores son ícono + nombre hasta tener logos de clientes autorizados.
-- **Capturas y fondos**: `img/captura-*.png` son maquetas propias de una aplicación genérica
-  con el logo; `img/fondo-*.jpg` son degradados propios. Reemplazar por capturas reales o
-  fotografías cuando existan.
+  185.199.108/109/110/111.153 y CNAME de `www` a `isaminga-digital.github.io`). Depende del
+  acceso a la cuenta de Cloudflare. **El DNS tiene que quedar "DNS only" (nube gris), nunca
+  proxiado**, o GitHub deja de renovar el certificado HTTPS. Sin tocar los MX del correo.
+  Después: activar "Enforce HTTPS", dar de alta el sitio en Google Search Console y enviar el
+  sitemap.
+- **Contenido**: reseña y foto del director en Quiénes somos (el lugar está marcado), y la
+  imagen de un software real para "Desarrollo de sistemas a medida".
 - **Formulario de contacto**: el sitio es estático y no tiene servicio de envío. Por ahora el
-  botón abre el programa de correo con el mensaje armado. Definir un servicio de formularios
-  si se quiere recibir los mensajes sin depender del correo del visitante.
-- **Favicon**: derivado del isotipo del logo actual; pierde legibilidad a 32 px. Reemplazar
-  cuando exista una versión del logo apta para tamaños chicos.
-- **Paleta**: el sitio usa la escala azul y gris pizarra del diseño de referencia. Para
-  aplicar el Enfoque 1 o el Enfoque 2 del Manual se redefine `colors.blue` (y si hace falta
-  `colors.slate`) en `tailwind.config.cjs` y se regenera.
-- **Tipografía**: Lexend para títulos e Inter para texto, como el diseño de referencia, y
-  en las mismas versiones que sirve ese diseño (Inter 3.19, Lexend 1.007), autoalojadas en
-  `fonts/` (licencia OFL, sin peticiones a Google Fonts). Inter 4 se ve distinta (letras y
-  espaciado), por eso se fijó la 3.19. Roboto sigue en evaluación; si se adopta, agregar su
-  `@font-face` en `src/css/tailwind.css` y cambiar `fontFamily.display` en `tailwind.config.cjs`.
-- **Caché tras publicar**: las URLs de `css/styles.css` y `js/main.js` llevan `?v=<hash del
-  contenido>` (lo pone el generador), así una publicación nueva nunca se muestra con el CSS
-  viejo que GitHub Pages deja cacheado 10 minutos.
+  botón abre el programa de correo con el mensaje armado.
+- **Favicon**: derivado del isotipo del logo actual; pierde legibilidad a 32 px.
+- **Piso de palabras**: subir `MINIMO_PALABRAS_DEFAULT` a 300 cuando los textos estén cerrados.

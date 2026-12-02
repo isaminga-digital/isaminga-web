@@ -1,20 +1,16 @@
 /**
  * Generador del sitio de Isaminga Digital.
  *
- *   node tools/build.mjs [--out DIR]   -> isamingadigital.cl
- *   node tools/build.mjs --preview      -> dist-preview/ para el repo espejo
+ *   node tools/build.mjs [--out DIR]   -> isamingadigital.cl (por defecto en dist/)
+ *   node tools/build.mjs --out=.       -> la raíz del repo, que es lo que publica GitHub Pages
+ *   node tools/build.mjs --preview      -> dist-preview/ para el repo espejo de preview
  *
  * Variante de un solo dominio del generador de incba-web (ver
- * C:\Proyectos\INCBA\docs\Flujo-Sitios-Web-GitHub-Pages.md). Las páginas se
- * arman con los partials de src/partials/ y las secciones de src/sections/;
- * todo lo que describe cada página sale de src/site.config.mjs.
- *
- * Layouts: 'default' (header + main + footer) y 'slim' (panel angosto con
- * imagen de fondo, sin header ni footer; lo usa Contacto, como la página de
- * acceso del diseño de referencia).
- *
- * El CSS (css/styles.css) lo genera Tailwind a partir de las clases usadas en
- * src/ y js/: `npm run build:css`. `npm run build` hace las dos cosas.
+ * C:\Proyectos\INCBA\docs\Flujo-Sitios-Web-GitHub-Pages.md). Cada página se
+ * arma con los partials de src/partials/ (head, nav, footer) y las secciones de
+ * src/sections/; todo lo que describe cada página sale de src/site.config.mjs.
+ * El CSS (css/estilos.css) y el JavaScript (js/main.js) son archivos propios,
+ * sin compilación.
  *
  * El build es determinista y valida antes de escribir: si algo no cumple,
  * aborta sin tocar el disco y dice qué.
@@ -24,7 +20,7 @@ import { readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync, cpSync, ex
 import { createHash } from 'node:crypto'
 import { join, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { HOST, SITES, PAGES, LIMITES, MINIMO_PALABRAS_DEFAULT } from '../src/site.config.mjs'
+import { SITES, PAGES, NEGOCIO, LIMITES, MINIMO_PALABRAS_DEFAULT } from '../src/site.config.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SRC = join(ROOT, 'src')
@@ -40,21 +36,30 @@ function fill(tpl, vars) {
 const urlOf = (site, slug) => (slug ? `${site.host}/${slug}` : `${site.host}/`)
 const pathOf = (slug) => (slug ? `/${slug}` : '/')
 
-// Clases de los enlaces de navegación del diseño de referencia.
-const CLASE_ENLACE = 'inline-block rounded-lg px-2 py-1 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900'
-const CLASE_ENLACE_MOVIL = 'block w-full p-2'
+// Página de contacto: destino del botón "Conversemos" del menú.
+const CONTACTO = 'contacto'
 
 function jsonLd(site, page) {
   const blocks = []
   if (page.slug === '') {
     blocks.push({
       '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: 'Isaminga Digital',
-      url: site.host,
+      '@type': 'ProfessionalService',
+      name: NEGOCIO.nombre,
+      description: NEGOCIO.descripcion,
+      url: `${site.host}/`,
       logo: `${site.host}/img/logo.png`,
-      description: 'Consultora de transformación digital: análisis de procesos y análisis presupuestario en tecnología.',
-      address: { '@type': 'PostalAddress', addressCountry: site.addressCountry },
+      image: `${site.host}/img/logo.png`,
+      telephone: NEGOCIO.telefono,
+      email: NEGOCIO.correo,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: NEGOCIO.calle,
+        addressLocality: NEGOCIO.ciudad,
+        addressRegion: NEGOCIO.region,
+        addressCountry: NEGOCIO.pais,
+      },
+      areaServed: NEGOCIO.zona,
     })
   } else {
     const trail = [{ name: 'Inicio', path: '/' }, { name: page.breadcrumb }]
@@ -74,13 +79,24 @@ function jsonLd(site, page) {
     .join('\n')
 }
 
-function navLinks(currentSlug, clase, sangria) {
-  const pad = ' '.repeat(sangria)
-  return PAGES.filter((p) => p.nav)
-    .map((p) => {
-      const current = p.slug === currentSlug ? ' aria-current="page"' : ''
-      return `${pad}<a class="${clase}" href="${pathOf(p.slug)}"${current}>${p.nav}</a>`
-    })
+// Enlaces del menú y del pie, con el marcado del diseño.
+const actual = (slug, currentSlug) => (slug === currentSlug ? ' aria-current="page"' : '')
+
+function menuEscritorio(currentSlug) {
+  const enlaces = PAGES.filter((p) => p.nav).map((p) => `        <a href="${pathOf(p.slug)}"${actual(p.slug, currentSlug)}>${p.nav}</a>`)
+  enlaces.push(`        <a class="boton boton-principal" href="${pathOf(CONTACTO)}"${actual(CONTACTO, currentSlug)}>Conversemos</a>`)
+  return enlaces.join('\n')
+}
+
+function menuMovil(currentSlug) {
+  const enlaces = PAGES.filter((p) => p.nav).map((p) => `        <li><a href="${pathOf(p.slug)}"${actual(p.slug, currentSlug)}>${p.nav}</a></li>`)
+  enlaces.push(`        <li><a class="boton boton-principal" href="${pathOf(CONTACTO)}"${actual(CONTACTO, currentSlug)}>Conversemos</a></li>`)
+  return enlaces.join('\n')
+}
+
+function enlacesPie() {
+  return PAGES.filter((p) => p.slug)
+    .map((p) => `            <li><a href="${pathOf(p.slug)}">${p.nav || p.breadcrumb}</a></li>`)
     .join('\n')
 }
 
@@ -90,49 +106,42 @@ function navLinks(currentSlug, clase, sangria) {
 function versionDe(...archivos) {
   const h = createHash('sha1')
   // Saltos de línea normalizados: el hash tiene que dar igual en Windows (CRLF) y en la CI (LF).
-  for (const a of archivos) if (existsSync(join(ROOT, a))) h.update(readFileSync(join(ROOT, a), 'utf8').split(String.fromCharCode(13)).join(''))
+  for (const a of archivos) if (existsSync(join(ROOT, a))) h.update(readFileSync(join(ROOT, a), 'utf8').replace(/\r\n/g, '\n'))
   return h.digest('hex').slice(0, 8)
 }
 
-function buildPage(site, page, sections, partials) {
-  const vars = { lang: site.lang, host: site.host, locale: site.locale, robots: site.robots, cssv: versionDe('css/styles.css'), jsv: versionDe('js/main.js') }
-  const layout = page.layout || 'default'
-
-  const title = page.title
-  const description = page.description
+function buildPage(site, page, sections, partials, preview) {
+  const vars = {
+    lang: site.lang,
+    host: site.host,
+    locale: site.locale,
+    // El preview no se indexa: es una copia de revisión mientras no hay dominio.
+    robots: preview ? 'noindex, nofollow' : site.robots,
+    cssv: versionDe('css/estilos.css'),
+    jsv: versionDe('js/main.js'),
+  }
 
   const body = page.sections
     .map((name) => {
       if (!(name in sections)) throw new Error(`falta src/sections/${name}.html (página /${page.slug})`)
-      return sections[name]
+      return sections[name].replace(/\n$/, '')
     })
-    .join('\n')
+    .join('\n\n')
 
   const head = fill(partials.head, {
     ...vars,
-    title: esc(title),
-    description: esc(description),
+    title: esc(page.title),
+    description: esc(page.description),
     canonical: urlOf(site, page.slug),
     jsonld: jsonLd(site, page),
   })
 
-  const nav = fill(partials.nav, {
-    navLinks: navLinks(page.slug, CLASE_ENLACE, 12),
-    mobileLinks: navLinks(page.slug, CLASE_ENLACE_MOVIL, 16),
-    ctaCurrent: page.slug === 'contacto' ? ' aria-current="page"' : '',
-  })
+  const nav = fill(partials.nav, { navLinks: menuEscritorio(page.slug), mobileLinks: menuMovil(page.slug) })
+  const footer = fill(partials.footer, { footerLinks: enlacesPie() })
 
-  // El pie también lista las páginas (enlaces rápidos), con el mismo token.
-  const footer = fill(partials.footer, { navLinks: navLinks(page.slug, CLASE_ENLACE, 12) })
+  const html = [head, nav, '', '  <main id="contenido">', body, '  </main>', '', footer].join('\n')
 
-  const partes =
-    layout === 'slim'
-      ? [head, partials.slimOpen, '      <main class="mx-auto w-full max-w-md sm:px-4 md:w-96 md:max-w-sm md:px-0">', body, '      </main>', partials.slimClose]
-      : [head, nav, '', '  <main>', body, '  </main>', '', footer]
-
-  const html = partes.join('\n')
-
-  return { title, description, canonical: urlOf(site, page.slug), html, page }
+  return { title: page.title, description: page.description, canonical: urlOf(site, page.slug), html, page }
 }
 
 function contarPalabras(html) {
@@ -149,6 +158,7 @@ function contarPalabras(html) {
 function validate(site, built) {
   const problems = []
   const seen = { title: new Map(), description: new Map(), canonical: new Map() }
+  const rutas = new Set(PAGES.map((p) => pathOf(p.slug)))
 
   for (const [slug, page] of built) {
     const ruta = pathOf(slug)
@@ -171,8 +181,19 @@ function validate(site, built) {
     const sinResolver = page.html.match(/\{\{\w+\}\}/g)
     if (sinResolver) problems.push(`${ruta}: tokens sin resolver ${[...new Set(sinResolver)].join(', ')}`)
 
-    const relativos = page.html.match(/(?:src|href)="(?:img|css|js|site\.webmanifest)/g)
+    const relativos = page.html.match(/(?:src|href)="(?:img|css|js|fonts|\.\.\/)/g)
     if (relativos) problems.push(`${ruta}: ${relativos.length} rutas de asset relativas`)
+
+    // URLs limpias: los enlaces internos van a /servicios, nunca a servicios.html.
+    const conHtml = page.html.match(/href="[^"#:]*\.html/g)
+    if (conHtml) problems.push(`${ruta}: enlaces internos con .html (${[...new Set(conHtml)].join(', ')})`)
+
+    // Cada enlace interno apunta a una página que existe.
+    for (const [, destino] of page.html.matchAll(/href="(\/[^"#?]*)/g)) {
+      const limpio = destino.replace(/\/$/, '') || '/'
+      if (/^\/(img|css|js|fonts)\//.test(destino)) continue
+      if (!rutas.has(limpio)) problems.push(`${ruta}: enlace a ${destino}, que no es una página del sitio`)
+    }
 
     const palabras = contarPalabras(page.html)
     const minimo = page.page.minPalabras ?? MINIMO_PALABRAS_DEFAULT
@@ -195,30 +216,9 @@ function sitemapXml(site) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
 }
 
-// Modo preview (--preview): salida para el repo espejo isaminga-digital.github.io.
-// Sin CNAME, sin sitemap, robots en Disallow, y cada página del sitio redirige
-// al visor de propuestas mientras no se elija una (decisión de Camilo,
-// 24-09-2026). Producción (--out=.) no cambia.
-const PREVIEW_DESTINO = '/propuestas/'
-
-function paginaRedireccion(site, destino, titulo) {
-  return `<!DOCTYPE html>
-<html lang="${site.lang}">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=${destino}">
-  <title>${esc(titulo)}</title>
-  <script>location.replace('${destino}')</script>
-</head>
-<body>
-  <p>Las propuestas de sitio están en <a href="${destino}">${destino}</a>.</p>
-</body>
-</html>
-`
-}
-
+// Modo preview (--preview): salida para el repo espejo isaminga-digital.github.io,
+// mientras el dominio no apunta a GitHub Pages. Mismo sitio, sin CNAME ni
+// sitemap, con robots en Disallow y meta robots noindex en cada página.
 export function build({ siteId, out, preview = false }) {
   if (preview && out === '.') throw new Error('--preview no puede escribir en la raíz del repo (es producción)')
   const site = SITES[siteId]
@@ -228,8 +228,6 @@ export function build({ siteId, out, preview = false }) {
     head: read('partials', 'head.html'),
     nav: read('partials', 'nav.html'),
     footer: read('partials', 'footer.html'),
-    slimOpen: read('partials', 'slim-open.html'),
-    slimClose: read('partials', 'slim-close.html'),
   }
 
   const sections = {}
@@ -237,7 +235,7 @@ export function build({ siteId, out, preview = false }) {
     if (f.endsWith('.html')) sections[f.slice(0, -5)] = read('sections', f)
   }
 
-  const built = PAGES.map((p) => [p.slug, buildPage(site, p, sections, partials)])
+  const built = PAGES.map((p) => [p.slug, buildPage(site, p, sections, partials, preview)])
 
   const problems = validate(site, built)
   if (problems.length) {
@@ -251,8 +249,7 @@ export function build({ siteId, out, preview = false }) {
   if (out !== '.') {
     rmSync(dir, { recursive: true, force: true })
     mkdirSync(dir, { recursive: true })
-    // propuestas/ son páginas estáticas de revisión (noindex) que viajan con el sitio.
-    for (const asset of ['css', 'js', 'img', 'fonts', 'propuestas']) {
+    for (const asset of ['css', 'js', 'img', 'fonts']) {
       if (existsSync(join(ROOT, asset))) cpSync(join(ROOT, asset), join(dir, asset), { recursive: true })
     }
     if (!preview) writeFileSync(join(dir, 'CNAME'), `${site.cname}\n`)
@@ -262,7 +259,7 @@ export function build({ siteId, out, preview = false }) {
   for (const [slug, page] of built) {
     const archivo = join(dir, slug ? `${slug}.html` : 'index.html')
     mkdirSync(dirname(archivo), { recursive: true })
-    writeFileSync(archivo, preview ? paginaRedireccion(site, PREVIEW_DESTINO, page.title) : page.html)
+    writeFileSync(archivo, page.html)
   }
   writeFileSync(join(dir, 'robots.txt'), robotsTxt(preview ? { ...site, sitemap: false } : site))
   if (site.sitemap && !preview) writeFileSync(join(dir, 'sitemap.xml'), sitemapXml(site))
@@ -286,5 +283,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const preview = args.preview === true
   const out = args.out || (preview ? 'dist-preview' : DEFAULT_OUT[siteId])
   const r = build({ siteId, out, preview })
-  console.log(`${siteId}: ${r.count} páginas en ${r.dir}/ (${preview ? 'preview, redirigen a ' + PREVIEW_DESTINO : r.site.cname})`)
+  console.log(`${siteId}: ${r.count} páginas en ${r.dir}/ (${preview ? 'preview, noindex' : r.site.cname})`)
 }

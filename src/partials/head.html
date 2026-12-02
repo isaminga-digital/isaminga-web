@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{lang}}" class="h-full scroll-smooth bg-white antialiased">
+<html lang="{{lang}}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,10 +8,10 @@
   <meta name="author" content="Isaminga Digital">
   <meta name="robots" content="{{robots}}">
   <link rel="canonical" href="{{canonical}}">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#0448A3">
 
-  <!-- Favicon derivado del isotipo del logo actual (ver Manual de marca:
-       pierde detalle bajo 40 px, se reemplaza cuando exista una version apta) -->
+  <!-- Favicon derivado del isotipo del logo actual (pierde detalle bajo 40 px;
+       se reemplaza cuando exista una versión del logo apta para tamaños chicos) -->
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
   <link rel="apple-touch-icon" href="/img/icon-192.png">
@@ -33,10 +33,12 @@
 
   <!-- Datos estructurados -->
 {{jsonld}}
-  <!-- Tipografia del diseno de referencia: Inter para texto y Lexend para
-       titulos (font-display), autoalojadas en /fonts (ver src/css/tailwind.css).
-       Roboto sigue en evaluacion, ver Tipografia-Isaminga.md -->
-  <link rel="stylesheet" href="/css/styles.css?v={{cssv}}">
+  <!-- Inter para texto y Lexend para títulos, autoalojadas (ver css/estilos.css).
+       Se precargan las dos que pinta la primera pantalla. -->
+  <link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/estilos.css?v={{cssv}}">
+  <script>document.documentElement.classList.add('js')</script>
   <script src="/js/main.js?v={{jsv}}" defer></script>
 </head>
-<body class="flex h-full flex-col">
+<body>

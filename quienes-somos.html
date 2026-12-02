@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="es-CL" class="h-full scroll-smooth bg-white antialiased">
+<html lang="es-CL">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quiénes somos | Isaminga Digital</title>
-  <meta name="description" content="Isaminga Digital: análisis de procesos y análisis presupuestario en tecnología, con una alianza de ingeniería para la implementación.">
+  <meta name="description" content="Isaminga Digital es una consultora de transformación digital con presencia en el sur de Chile, dirigida por Marcelo Jaramillo.">
   <meta name="author" content="Isaminga Digital">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://isamingadigital.cl/quienes-somos">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#0448A3">
 
-  <!-- Favicon derivado del isotipo del logo actual (ver Manual de marca:
-       pierde detalle bajo 40 px, se reemplaza cuando exista una version apta) -->
+  <!-- Favicon derivado del isotipo del logo actual (pierde detalle bajo 40 px;
+       se reemplaza cuando exista una versión del logo apta para tamaños chicos) -->
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
   <link rel="apple-touch-icon" href="/img/icon-192.png">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Quiénes somos | Isaminga Digital">
-  <meta property="og:description" content="Isaminga Digital: análisis de procesos y análisis presupuestario en tecnología, con una alianza de ingeniería para la implementación.">
+  <meta property="og:description" content="Isaminga Digital es una consultora de transformación digital con presencia en el sur de Chile, dirigida por Marcelo Jaramillo.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://isamingadigital.cl/quienes-somos">
   <meta property="og:image" content="https://isamingadigital.cl/img/logo.png">
@@ -28,7 +28,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Quiénes somos | Isaminga Digital">
-  <meta name="twitter:description" content="Isaminga Digital: análisis de procesos y análisis presupuestario en tecnología, con una alianza de ingeniería para la implementación.">
+  <meta name="twitter:description" content="Isaminga Digital es una consultora de transformación digital con presencia en el sur de Chile, dirigida por Marcelo Jaramillo.">
   <meta name="twitter:image" content="https://isamingadigital.cl/img/logo.png">
 
   <!-- Datos estructurados -->
@@ -52,148 +52,162 @@
     ]
   }
   </script>
-  <!-- Tipografia del diseno de referencia: Inter para texto y Lexend para
-       titulos (font-display), autoalojadas en /fonts (ver src/css/tailwind.css).
-       Roboto sigue en evaluacion, ver Tipografia-Isaminga.md -->
-  <link rel="stylesheet" href="/css/styles.css?v=678de0fb">
-  <script src="/js/main.js?v=40b5bff3" defer></script>
+  <!-- Inter para texto y Lexend para títulos, autoalojadas (ver css/estilos.css).
+       Se precargan las dos que pinta la primera pantalla. -->
+  <link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/estilos.css?v=1720bf9d">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="/js/main.js?v=30277174" defer></script>
 </head>
-<body class="flex h-full flex-col">
+<body>
 
-  <header class="py-10">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <nav class="relative z-50 flex justify-between">
-        <div class="flex items-center md:gap-x-12">
-          <a aria-label="Inicio" href="/">
-            <img src="/img/logo-horizontal.png" alt="Isaminga Digital" class="h-10 w-auto" width="151" height="40">
-          </a>
-          <div class="hidden md:flex md:gap-x-6">
-            <a class="inline-block rounded-lg px-2 py-1 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900" href="/quienes-somos" aria-current="page">Quiénes somos</a>
-            <a class="inline-block rounded-lg px-2 py-1 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900" href="/servicios">Servicios</a>
-            <a class="inline-block rounded-lg px-2 py-1 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900" href="/metodo">Método</a>
-          </div>
-        </div>
-        <div class="flex items-center gap-x-5 md:gap-x-8">
-          <div class="hidden md:block">
-            <a class="inline-block rounded-lg px-2 py-1 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900" href="/contacto">Contacto</a>
-          </div>
-          <a class="group inline-flex items-center justify-center rounded-full py-2 px-4 text-sm font-semibold focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 bg-blue-600 text-white hover:text-slate-100 hover:bg-blue-500 active:bg-blue-800 active:text-blue-100 focus-visible:outline-blue-600" href="https://wa.me/56996471981" target="_blank" rel="noopener">
-            <span>Conversemos <span class="hidden lg:inline">hoy</span></span>
-          </a>
-          <div class="-mr-1 md:hidden">
-            <div data-mobile-nav>
-              <button class="relative z-10 flex h-8 w-8 items-center justify-center ui-not-focus-visible:outline-none" aria-label="Abrir la navegación" type="button" aria-expanded="false" aria-controls="menu-movil" data-mobile-toggle>
-                <svg aria-hidden="true" class="h-3.5 w-3.5 overflow-visible stroke-slate-700" fill="none" stroke-width="2" stroke-linecap="round">
-                  <path d="M0 1H14M0 7H14M0 13H14" class="origin-center transition" data-icon-menu></path>
-                  <path d="M2 2L12 12M12 2L2 12" class="origin-center transition scale-90 opacity-0" data-icon-close></path>
-                </svg>
-              </button>
-              <div class="fixed inset-0 bg-slate-300/50 hidden" data-mobile-overlay></div>
-              <div id="menu-movil" class="absolute inset-x-0 top-full mt-4 flex origin-top flex-col rounded-2xl bg-white p-4 text-lg tracking-tight text-slate-900 shadow-xl ring-1 ring-slate-900/5 hidden" data-mobile-panel>
-                <a class="block w-full p-2" href="/quienes-somos" aria-current="page">Quiénes somos</a>
-                <a class="block w-full p-2" href="/servicios">Servicios</a>
-                <a class="block w-full p-2" href="/metodo">Método</a>
-                <hr class="m-2 border-slate-300/40">
-                <a class="block w-full p-2" href="/contacto">Contacto</a>
-              </div>
-            </div>
-          </div>
-        </div>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="logo" href="/" aria-label="Isaminga Digital, inicio">
+        <img src="/img/logo-horizontal.webp" alt="Isaminga Digital" width="151" height="40">
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="/servicios">Servicios</a>
+        <a href="/como-trabajamos">Cómo trabajamos</a>
+        <a href="/quienes-somos" aria-current="page">Quiénes somos</a>
+        <a class="boton boton-principal" href="/contacto">Conversemos</a>
       </nav>
+      <button class="boton-menu" type="button" data-menu-boton aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
     </div>
+    <nav id="menu-movil" class="menu-movil" aria-label="Principal, móvil" hidden>
+      <ul>
+        <li><a href="/servicios">Servicios</a></li>
+        <li><a href="/como-trabajamos">Cómo trabajamos</a></li>
+        <li><a href="/quienes-somos" aria-current="page">Quiénes somos</a></li>
+        <li><a class="boton boton-principal" href="/contacto">Conversemos</a></li>
+      </ul>
+    </nav>
   </header>
 
 
-  <main>
-  <!-- Quiénes somos: encabezado (h1), presentación real del Diagnóstico y un
-       segundo párrafo en LOREM IPSUM a la espera de la trayectoria de Marcelo
-       (sin nombrar empleadores anteriores). "Cómo trabajamos" en tres
-       columnas con etiquetas neutras y texto LOREM IPSUM. -->
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 pt-20 text-center lg:pt-32">
-    <h1 class="mx-auto max-w-4xl font-display text-5xl font-medium tracking-tight text-slate-900 sm:text-7xl">Quiénes somos</h1>
-    <p class="mx-auto mt-6 max-w-2xl text-lg tracking-tight text-slate-700">Consultoría de transformación digital con presencia en el sur de Chile.</p>
-  </div>
-  <section aria-label="Presentación" class="pb-14 sm:pb-20 lg:pb-32">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl">
-        <p class="text-lg tracking-tight text-slate-700">Isaminga Digital es una consultora de transformación digital con presencia en el sur de Chile. Analiza procesos de negocio a nivel macro, evalúa presupuestos generales y de tecnología, y canaliza la implementación a través de una alianza de ingeniería.</p>
-        <p class="mt-6 text-lg tracking-tight text-slate-700">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+  <main id="contenido">
+    <section class="cabecera">
+      <div class="contenedor">
+        <p class="antetitulo">Quiénes somos</p>
+        <h1>Consultoría de transformación digital con presencia en el sur de Chile.</h1>
       </div>
-      <div class="mx-auto mt-20 max-w-2xl md:text-center">
-        <h2 class="font-display text-3xl tracking-tight text-slate-900 sm:text-4xl">Cómo trabajamos.</h2>
-        <p class="mt-4 text-lg tracking-tight text-slate-700">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+    </section>
+
+    <section aria-labelledby="persona-titulo">
+      <div class="contenedor persona">
+        <div class="persona-texto">
+          <h2 class="oculto" id="persona-titulo">Nuestra forma de trabajar</h2>
+          <p>Isaminga Digital es una consultora de transformación digital con presencia en el sur de Chile. Analiza procesos de negocio a nivel macro, evalúa presupuestos generales y de tecnología, y construye e implementa las soluciones que propone.</p>
+          <p>Trabajamos con empresas medianas y pymes que saben que la tecnología puede ayudarles, pero quieren a alguien que entienda primero su negocio. Por eso cada proyecto parte con una conversación y termina con algo funcionando.</p>
+          <p>Estamos en Temuco y conocemos de cerca el trabajo de las empresas de La Araucanía: la construcción, el comercio, la agroindustria, la industria, el transporte y los servicios.</p>
+          <p class="cita">Primero entendemos tu negocio. Después, la tecnología.</p>
+        </div>
+        <aside class="ficha-persona" aria-labelledby="ficha-titulo">
+          <img src="/img/isotipo.webp" alt="Isotipo de Isaminga Digital" width="88" height="88">
+          <h2 id="ficha-titulo">Marcelo Jaramillo</h2>
+          <p class="rol">Director de Isaminga Digital</p>
+          <p class="nota-pendiente">Pendiente: reseña de su perfil y foto profesional.</p>
+          <ul>
+            <li>Oficina en Trizano 250, Temuco</li>
+            <li>Atención con cita previa</li>
+            <li><a href="mailto:marcelo.jaramillo@isamingadigital.cl" style="overflow-wrap:anywhere">marcelo.jaramillo@isamingadigital.cl</a></li>
+            <li><a href="https://wa.me/56996471981" target="_blank" rel="noopener">WhatsApp +56 9 9647 1981</a></li>
+          </ul>
+        </aside>
       </div>
-      <div class="mt-16 grid grid-cols-1 gap-y-10 lg:grid-cols-3 lg:gap-x-8">
-        <div>
-          <div class="w-9 rounded-lg bg-blue-600">
-            <svg aria-hidden="true" class="h-9 w-9 p-2" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          </div>
-          <h3 class="mt-6 text-sm font-medium text-blue-600">Lorem ipsum</h3>
-          <p class="mt-2 font-display text-xl text-slate-900">Dolor sit amet, consectetur adipiscing elit.</p>
-          <p class="mt-4 text-sm text-slate-600">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
-        </div>
-        <div>
-          <div class="w-9 rounded-lg bg-blue-600">
-            <svg aria-hidden="true" class="h-9 w-9 p-2" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
-          </div>
-          <h3 class="mt-6 text-sm font-medium text-blue-600">Dolor sit amet</h3>
-          <p class="mt-2 font-display text-xl text-slate-900">Consectetur adipiscing elit, sed do eiusmod tempor.</p>
-          <p class="mt-4 text-sm text-slate-600">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-        </div>
-        <div>
-          <div class="w-9 rounded-lg bg-blue-600">
-            <svg aria-hidden="true" class="h-9 w-9 p-2" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
-          </div>
-          <h3 class="mt-6 text-sm font-medium text-blue-600">Consectetur</h3>
-          <p class="mt-2 font-display text-xl text-slate-900">Excepteur sint occaecat cupidatat non proident.</p>
-          <p class="mt-4 text-sm text-slate-600">Sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error.</p>
-        </div>
+    </section>
+
+    <!-- La minga digital: cinta de servicios en azul y la historia del nombre, sobre fondo blanco -->
+    <div class="cinta" role="presentation">
+      <div class="cinta-pista">
+        <span>Transformación digital</span><span>Análisis de procesos</span><span>Análisis presupuestario en TI</span><span>Desarrollo de sistemas a medida</span><span>Automatización</span>
+        <span aria-hidden="true">Transformación digital</span><span aria-hidden="true">Análisis de procesos</span><span aria-hidden="true">Análisis presupuestario en TI</span><span aria-hidden="true">Desarrollo de sistemas a medida</span><span aria-hidden="true">Automatización</span>
       </div>
     </div>
-  </section>
-
-  <!-- Bloque de cierre sobre fondo azul. Datos reales: oficina y modalidad. -->
-  <section id="comenzar" class="relative overflow-hidden bg-blue-600 py-32">
-    <img alt="" loading="lazy" width="2347" height="1244" decoding="async" class="absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2" src="/img/fondo-cta.jpg">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
-      <div class="mx-auto max-w-lg text-center">
-        <h2 class="font-display text-3xl tracking-tight text-white sm:text-4xl">¿Comenzamos hoy?</h2>
-        <p class="mt-4 text-lg tracking-tight text-white">Oficina en Trizano 250, Temuco. Atención con cita previa. Cuéntenos sobre su empresa y coordinamos una reunión.</p>
-        <a class="group inline-flex items-center justify-center rounded-full py-2 px-4 text-sm font-semibold focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 bg-white text-slate-900 hover:bg-blue-50 active:bg-blue-200 active:text-slate-600 focus-visible:outline-white mt-10" href="/contacto">Conversemos</a>
+    <section class="seccion minga-seccion" aria-labelledby="minga-titulo">
+      <div class="contenedor minga">
+        <div class="minga-hexa"><div><img src="/img/isotipo.webp" alt="Isotipo de Isaminga Digital: un grupo de personas traslada una casa hacia un paisaje con engranajes y circuitos" width="300" height="300"></div></div>
+        <div class="minga-texto">
+          <p class="antetitulo">La minga digital</p>
+          <h2 class="oculto" id="minga-titulo">La minga digital</h2>
+          <blockquote>En Chiloé, una minga es una comunidad moviendo una casa. <em>Nosotros movemos empresas a lo digital, respetando sus bases y estrategias.</em></blockquote>
+          <p>La minga está en nuestro nombre y nuestro isotipo: el trabajo colaborativo que lleva lo construido a un lugar nuevo. Así entendemos la transformación digital, con tu equipo, analizando paso a paso y conservando lo que ya funciona.</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
+    <section class="seccion" aria-labelledby="valores-titulo">
+      <div class="contenedor">
+        <div class="tarjeta-suave" style="padding:clamp(1.75rem,4vw,3.5rem)">
+          <p class="antetitulo">Lo que nos importa</p>
+          <h2 class="titulo-seccion" id="valores-titulo">Tres ideas que guían cada proyecto.</h2>
+          <div class="valores">
+            <div class="valor">
+              <h3>Escuchar antes de proponer</h3>
+              <p>Cada empresa funciona a su manera. Entenderla es el primer trabajo que hacemos.</p>
+            </div>
+            <div class="valor">
+              <h3>Hablar claro</h3>
+              <p>Explicamos cada recomendación en palabras simples, con sus costos y sus razones.</p>
+            </div>
+            <div class="valor">
+              <h3>Terminar lo que empezamos</h3>
+              <p>Acompañamos la solución hasta que tu equipo la usa en su día a día.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="cierre-titulo">
+      <div class="contenedor">
+        <div class="cierre">
+          <div>
+            <h2 id="cierre-titulo">¿Conversamos sobre tu empresa?</h2>
+            <p>Cuéntanos qué te preocupa hoy. Coordinamos una reunión en Temuco o te respondemos por correo o WhatsApp.</p>
+            <a class="boton boton-acento" href="/contacto">Agenda una conversación<svg class="flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+          <div class="cierre-datos">
+            <p class="cierre-dato"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Trizano 250, Temuco.<br>Atención con cita previa.</span></p>
+            <p class="cierre-dato"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><a href="https://wa.me/56996471981" target="_blank" rel="noopener">WhatsApp +56 9 9647 1981</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="bg-slate-50">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="py-16">
-        <img src="/img/logo-horizontal.png" alt="Isaminga Digital" class="mx-auto h-10 w-auto" width="151" height="40">
-        <nav class="mt-10 text-sm" aria-label="Enlaces rápidos">
-          <div class="-my-1 flex justify-center gap-x-6">
-            <a class="inline-block rounded-lg px-2 py-1 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900" href="/quienes-somos" aria-current="page">Quiénes somos</a>
-            <a class="inline-block rounded-lg px-2 py-1 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900" href="/servicios">Servicios</a>
-            <a class="inline-block rounded-lg px-2 py-1 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900" href="/metodo">Método</a>
-          </div>
-        </nav>
-      </div>
-      <div class="flex flex-col items-center border-t border-slate-400/10 py-10 sm:flex-row-reverse sm:justify-between">
-        <div class="flex gap-x-6">
-          <a class="group" aria-label="Escribir a Isaminga Digital por correo" href="mailto:marcelo.jaramillo@isamingadigital.cl">
-            <svg class="h-6 w-6 fill-slate-500 group-hover:fill-slate-700" aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z"></path>
-              <path d="M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z"></path>
-            </svg>
-          </a>
-          <a class="group" aria-label="Isaminga Digital en WhatsApp" href="https://wa.me/56996471981" target="_blank" rel="noopener">
-            <svg class="h-6 w-6 fill-slate-500 group-hover:fill-slate-700" aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path>
-            </svg>
-          </a>
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie-grilla">
+        <div>
+          <img src="/img/logo-horizontal.webp" alt="Isaminga Digital" width="151" height="40">
+          <p>Consultoría de transformación digital con presencia en el sur de Chile.</p>
         </div>
-        <p class="mt-6 text-sm text-slate-500 sm:mt-0">Copyright &copy; 2026 Isaminga Digital. Todos los derechos reservados.</p>
+        <nav aria-label="Enlaces del pie">
+          <h2>Sitio</h2>
+          <ul>
+            <li><a href="/servicios">Servicios</a></li>
+            <li><a href="/como-trabajamos">Cómo trabajamos</a></li>
+            <li><a href="/quienes-somos">Quiénes somos</a></li>
+            <li><a href="/contacto">Contacto</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Oficina</h2>
+          <ul>
+            <li>Trizano 250, Temuco</li>
+            <li>Atención con cita previa</li>
+            <li><a href="mailto:marcelo.jaramillo@isamingadigital.cl" style="overflow-wrap:anywhere">marcelo.jaramillo@isamingadigital.cl</a></li>
+            <li><a href="https://wa.me/56996471981" target="_blank" rel="noopener">WhatsApp +56 9 9647 1981</a></li>
+          </ul>
+        </div>
       </div>
+      <p class="pie-legal">© 2026 Isaminga Digital. Todos los derechos reservados.</p>
     </div>
   </footer>
 </body>

@@ -1,45 +1,4 @@
-<!DOCTYPE html>
-<html lang="es-CL">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Isaminga Digital | Primero tu negocio, después la tecnología</title>
-  <meta name="description" content="Consultora de transformación digital con oficina en Temuco. Entendemos tu negocio, ordenamos procesos e inversión en TI y construimos lo que hace falta.">
-  <meta name="robots" content="noindex">
-  <link rel="icon" type="image/png" href="../../img/favicon.png">
-  <link rel="stylesheet" href="estilos.css">
-  <script>document.documentElement.classList.add('js')</script>
-</head>
-<body>
-  <a class="saltar" href="#contenido">Saltar al contenido</a>
-
-  <header class="encabezado">
-    <div class="contenedor">
-      <a class="logo" href="index.html" aria-label="Isaminga Digital, inicio">
-        <img src="../../img/logo-horizontal.png" alt="Isaminga Digital" width="151" height="40">
-      </a>
-      <nav class="menu" aria-label="Principal">
-        <a href="servicios.html">Servicios</a>
-        <a href="index.html#como-trabajamos">Cómo trabajamos</a>
-        <a href="quienes-somos.html">Quiénes somos</a>
-        <a class="boton boton-principal" href="contacto.html">Conversemos</a>
-      </nav>
-      <button class="boton-menu" type="button" data-menu-boton aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-      </button>
-    </div>
-    <nav id="menu-movil" class="menu-movil" aria-label="Principal, móvil" hidden>
-      <ul>
-        <li><a href="servicios.html">Servicios</a></li>
-        <li><a href="index.html#como-trabajamos">Cómo trabajamos</a></li>
-        <li><a href="quienes-somos.html">Quiénes somos</a></li>
-        <li><a class="boton boton-principal" href="contacto.html">Conversemos</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="contenido">
-    <!-- Hero: la promesa en primera persona y la libreta de la primera conversación -->
+    <!-- Hero: promesa, llamados y panal de hexágonos; las chips llevan a cada servicio -->
     <section class="hero">
       <div class="contenedor hero-grilla">
         <div>
@@ -47,8 +6,8 @@
           <h1>Primero entendemos tu negocio. Después, <span class="resalte">la tecnología.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 70 4, 150 4, 296 11" fill="none" stroke="#FE8119" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
           <p class="bajada">Somos una consultora de transformación digital para empresas medianas y pymes. Escuchamos cómo funciona tu empresa, ordenamos tus procesos y tu inversión en tecnología, y construimos las herramientas que hacen falta.</p>
           <div class="hero-acciones">
-            <a class="boton boton-principal" href="contacto.html">Agenda una conversación<svg class="flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-            <a class="boton boton-borde" href="servicios.html">Ver servicios</a>
+            <a class="boton boton-principal" href="/contacto">Agenda una conversación<svg class="flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a class="boton boton-borde" href="/servicios">Ver servicios</a>
           </div>
           <p class="hero-lugar">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
@@ -56,16 +15,16 @@
           </p>
         </div>
 
-        <aside class="libreta" aria-labelledby="libreta-titulo">
-          <p class="libreta-titulo" id="libreta-titulo"><span aria-hidden="true"></span>Lo que te vamos a preguntar primero</p>
-          <ol>
-            <li>¿Cómo se toma hoy una decisión importante en tu empresa?</li>
-            <li>¿Qué tareas se repiten cada semana y quién las hace?</li>
-            <li>¿Qué sistemas y planillas usas, y cuáles ya te quedaron chicos?</li>
-            <li>¿Cuánto inviertes en tecnología y qué te devuelve?</li>
-          </ol>
-          <p class="libreta-pie">Con tus respuestas armamos una propuesta a la medida de tu negocio.</p>
-        </aside>
+        <div class="panal">
+          <span class="hexa hexa-c" aria-hidden="true"></span>
+          <span class="hexa hexa-a" aria-hidden="true"></span>
+          <span class="hexa hexa-madre" aria-hidden="true"><img src="/img/isotipo.webp" alt="" width="300" height="300"></span>
+          <span class="hexa hexa-b" aria-hidden="true"></span>
+          <span class="hexa hexa-d" aria-hidden="true"></span>
+          <a class="chip chip-1" href="/servicios#procesos">Análisis de procesos</a>
+          <a class="chip chip-2" href="/servicios#sistemas">Sistemas a medida</a>
+          <a class="chip chip-3" href="/servicios#automatizacion">Automatización</a>
+        </div>
       </div>
     </section>
 
@@ -110,84 +69,7 @@
       </div>
     </section>
 
-    <!-- Servicios como conversación: lo que nos cuentas, cómo lo abordamos, qué te llevas -->
-    <section class="seccion" aria-labelledby="servicios-titulo">
-      <div class="contenedor">
-        <p class="antetitulo">Servicios</p>
-        <h2 class="titulo-seccion" id="servicios-titulo">Cinco formas de ayudarte, una misma manera de trabajar.</h2>
-        <p class="bajada">Cada servicio parte de algo que nos cuentan los dueños y gerentes con los que conversamos.</p>
-        <div class="charla">
-          <article class="charla-item">
-            <div><span class="charla-num">01</span><h3><a href="servicios.html#transformacion">Transformación digital</a></h3></div>
-            <div class="burbujas">
-              <p class="burbuja burbuja-cliente"><strong>Lo que nos cuentas</strong>“Sé que tengo que digitalizarme, pero no sé por dónde partir.”</p>
-              <p class="burbuja burbuja-nosotros"><strong>Cómo lo abordamos</strong>Miramos tu empresa completa y definimos prioridades según lo que más pesa en tu operación.</p>
-              <p class="burbuja burbuja-resultado"><strong>Qué te llevas</strong>Una hoja de ruta clara, con pasos que tu equipo entiende.</p>
-            </div>
-          </article>
-          <article class="charla-item">
-            <div><span class="charla-num">02</span><h3><a href="servicios.html#procesos">Análisis de procesos</a></h3></div>
-            <div class="burbujas">
-              <p class="burbuja burbuja-cliente"><strong>Lo que nos cuentas</strong>“Todo depende de dos personas y de planillas que nadie más entiende.”</p>
-              <p class="burbuja burbuja-nosotros"><strong>Cómo lo abordamos</strong>Recorremos tus procesos contigo, los dibujamos y vemos dónde se pierde tiempo o información.</p>
-              <p class="burbuja burbuja-resultado"><strong>Qué te llevas</strong>Procesos documentados y un mapa de mejoras ordenado por prioridad.</p>
-            </div>
-          </article>
-          <article class="charla-item">
-            <div><span class="charla-num">03</span><h3><a href="servicios.html#presupuesto">Análisis presupuestario en TI</a></h3></div>
-            <div class="burbujas">
-              <p class="burbuja burbuja-cliente"><strong>Lo que nos cuentas</strong>“Pago licencias, soporte y equipos, y no sé si me conviene.”</p>
-              <p class="burbuja burbuja-nosotros"><strong>Cómo lo abordamos</strong>Revisamos lo que gastas en tecnología y lo comparamos con lo que tu operación usa de verdad.</p>
-              <p class="burbuja burbuja-resultado"><strong>Qué te llevas</strong>Tu gasto en TI ordenado y recomendaciones para invertir mejor.</p>
-            </div>
-          </article>
-          <article class="charla-item">
-            <div><span class="charla-num">04</span><h3><a href="servicios.html#sistemas">Desarrollo de sistemas a medida</a></h3></div>
-            <div class="burbujas">
-              <p class="burbuja burbuja-cliente"><strong>Lo que nos cuentas</strong>“Ningún software del mercado se ajusta a cómo trabajamos.”</p>
-              <p class="burbuja burbuja-nosotros"><strong>Cómo lo abordamos</strong>Diseñamos y construimos el sistema a partir de tus procesos, junto a tu equipo.</p>
-              <p class="burbuja burbuja-resultado"><strong>Qué te llevas</strong>Un sistema propio que tu gente usa y que crece con tu empresa.</p>
-            </div>
-          </article>
-          <article class="charla-item">
-            <div><span class="charla-num">05</span><h3><a href="servicios.html#automatizacion">Automatización</a></h3></div>
-            <div class="burbujas">
-              <p class="burbuja burbuja-cliente"><strong>Lo que nos cuentas</strong>“Mi equipo pasa horas copiando datos de un lado a otro.”</p>
-              <p class="burbuja burbuja-nosotros"><strong>Cómo lo abordamos</strong>Identificamos las tareas repetitivas y las automatizamos sobre las herramientas que ya usas.</p>
-              <p class="burbuja burbuja-resultado"><strong>Qué te llevas</strong>Menos trabajo manual y menos errores de digitación.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Cómo trabajamos: reemplaza a la página Método en esta propuesta -->
-    <section class="seccion seccion-hielo" id="como-trabajamos" aria-labelledby="metodo-titulo">
-      <div class="contenedor">
-        <p class="antetitulo">Cómo trabajamos</p>
-        <h2 class="titulo-seccion" id="metodo-titulo">Tres pasos, siempre en el mismo orden.</h2>
-        <p class="bajada">La tecnología llega al final. Antes necesitamos entender cómo trabajas y qué quieres lograr.</p>
-        <ol class="pasos">
-          <li class="paso">
-            <span class="paso-num" aria-hidden="true">1</span>
-            <h3>Conversamos</h3>
-            <p>Nos cuentas cómo funciona tu empresa y qué te preocupa. Hacemos preguntas antes de hablar de sistemas.</p>
-          </li>
-          <li class="paso">
-            <span class="paso-num" aria-hidden="true">2</span>
-            <h3>Analizamos y proponemos</h3>
-            <p>Revisamos procesos, sistemas y gasto en tecnología. Te presentamos una propuesta con prioridades claras.</p>
-          </li>
-          <li class="paso">
-            <span class="paso-num" aria-hidden="true">3</span>
-            <h3>Construimos contigo</h3>
-            <p>Desarrollamos, automatizamos y acompañamos la puesta en marcha junto a tu equipo.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Primera reunión: reemplaza testimonios y cifras con algo que podemos sostener -->
+    <!-- Primera reunión: qué esperar de la conversación inicial -->
     <section class="seccion" aria-labelledby="reunion-titulo">
       <div class="contenedor reunion">
         <div>
@@ -196,7 +78,7 @@
           <p class="bajada">Nos juntamos en nuestra oficina de Temuco, con cita previa. Hablamos de tu operación, de tus dudas y de lo que te gustaría resolver primero.</p>
         </div>
         <div class="tarjeta-suave">
-          <p class="lista-check-titulo">Para aprovecharla, trae</p>
+          <p class="lista-check-titulo">Ten presente lo siguiente:</p>
           <ul class="lista-check">
             <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Una idea general de cómo opera tu empresa hoy.</li>
             <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Las planillas o sistemas que más usa tu equipo.</li>
@@ -248,7 +130,7 @@
           <div>
             <h2 id="cierre-titulo">¿Conversamos sobre tu empresa?</h2>
             <p>Cuéntanos qué te preocupa hoy. Coordinamos una reunión en Temuco o te respondemos por correo o WhatsApp.</p>
-            <a class="boton boton-acento" href="contacto.html">Agenda una conversación<svg class="flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a class="boton boton-acento" href="/contacto">Agenda una conversación<svg class="flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </div>
           <div class="cierre-datos">
             <p class="cierre-dato"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Trizano 250, Temuco.<br>Atención con cita previa.</span></p>
@@ -258,38 +140,3 @@
         </div>
       </div>
     </section>
-  </main>
-
-  <footer class="pie">
-    <div class="contenedor">
-      <div class="pie-grilla">
-        <div>
-          <img src="../../img/logo-horizontal.png" alt="Isaminga Digital" width="151" height="40">
-          <p>Consultoría de transformación digital con presencia en el sur de Chile.</p>
-        </div>
-        <nav aria-label="Enlaces del pie">
-          <h2>Sitio</h2>
-          <ul>
-            <li><a href="servicios.html">Servicios</a></li>
-            <li><a href="index.html#como-trabajamos">Cómo trabajamos</a></li>
-            <li><a href="quienes-somos.html">Quiénes somos</a></li>
-            <li><a href="contacto.html">Contacto</a></li>
-          </ul>
-        </nav>
-        <div>
-          <h2>Oficina</h2>
-          <ul>
-            <li>Trizano 250, Temuco</li>
-            <li>Atención con cita previa</li>
-            <li><a href="mailto:marcelo.jaramillo@isamingadigital.cl" style="overflow-wrap:anywhere">marcelo.jaramillo@isamingadigital.cl</a></li>
-            <li><a href="https://wa.me/56996471981" target="_blank" rel="noopener">WhatsApp +56 9 9647 1981</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="pie-legal">© 2026 Isaminga Digital. Todos los derechos reservados.</p>
-    </div>
-  </footer>
-  <script src="app.js"></script>
-  <script src="../nota-propuesta.js" defer></script>
-</body>
-</html>
